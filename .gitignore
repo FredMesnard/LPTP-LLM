@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Editor backups
+*~
+
+# FOF files and prover output written by indp.pl
+*.fof
+tmp_outputE
+tmp_outputV
+
+# TeX written as a by-product of proof-checking nat.pr and gcd.pr. The four
+# sqrt2_v*.tex are kept, since the README describes them as deliverables.
+/gcd.tex
+/nat.tex
