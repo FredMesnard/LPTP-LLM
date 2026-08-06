@@ -26,7 +26,7 @@ Back to Prolog: An LPTP proof that the initial Prolog query cannot succeed.
 The corresponding `*.tex` are TeX files (_not_ LaTeX files). 
 They can be compiled into PDF files with the usual tools.
 Check that the first line of these files is `\input proofmacros.tex`.
-The file `proofmacros.tex`is included in the repository. 
+The file `proofmacros.tex` is included in the repository. 
 
 The file `dependency-graph-sqrt2.png` presents a graphical view
 of the depency graph of the whole proof.

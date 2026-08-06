@@ -16,3 +16,9 @@
   [n(odd,1),$(x)],
   [x]/0)
 ]).
+
+:- assert_clauses(n(sqrt_two_is_rational,0),[
+ clause([n(sqrt_two_is_rational,0)],
+  [&,[n(nat,1),$(s)],[n(plus,3),$(p),$(q),$(s)],[n(gcd,3),$(p),$(q),[n(s,1),[n(0,0)]]],[n(times,3),$(p),$(p),$(p2)],[n(times,3),$(q),$(q),$(q2)],[n(plus,3),$(q2),$(q2),$(p2)]],
+  [s,p,q,p2,q2]/0)
+]).
