@@ -13,7 +13,7 @@ all [x,y]: divisor(?x,?y) <=>
  (ex z: succeeds nat(?z) & ?x @* ?z = ?y)
 ).
 
-:- lemma((div):plus,
+:- lemma(divisor:plus,
 all [x,y,z,d]: succeeds nat(?y) & succeeds nat(?d) &
  succeeds plus(?x,?y,?z) & divisor(?d,?x) & divisor(?d,?y) => divisor(?d,?z),
 assume(succeeds nat(?y) & succeeds nat(?d) &
@@ -38,7 +38,7 @@ assume(succeeds nat(?y) & succeeds nat(?d) &
  divisor(?d,?z))
 ).
 
-:- lemma((div):minus,
+:- lemma(divisor:minus,
 all [x,y,z,d]: succeeds nat(?z) & succeeds nat(?d) &
  succeeds plus(?x,?y,?z) & divisor(?d,?x) & divisor(?d,?z) => divisor(?d,?y),
 assume(succeeds nat(?z) & succeeds nat(?d) & succeeds plus(?x,?y,?z) &
@@ -158,7 +158,7 @@ assume(succeeds nat(?x) & succeeds nat(?y) & succeeds gcd_leq(?x,?y,?d),
  succeeds nat(?d))
 ).
 
-:- lemma(gcd:(div),
+:- lemma(gcd:divisor,
 (all [x,y,d]: succeeds gcd(?x,?y,?d) =>
   succeeds nat(?x) & succeeds nat(?y) => divisor(?d,?x) & divisor(?d,?y)) &
 (all [x,y,d]: succeeds gcd_leq(?x,?y,?d) =>
@@ -205,17 +205,17 @@ induction(
     [succeeds nat(?z) by lemma(plus:types:3),
      divisor(?d,?x) & divisor(?d,?z),
      succeeds nat(?d) by corollary(gcd:types),
-     divisor(?d,?y) by lemma((div):plus)],
+     divisor(?d,?y) by lemma(divisor:plus)],
     divisor(?d,?x) & divisor(?d,?y)),
    succeeds nat(?x) & succeeds nat(?y) => divisor(?d,?x) & divisor(?d,?y))])
 ).
 
-:- theorem(gcd:(div),
+:- theorem(gcd:divisor,
 all [x,y,d]: succeeds nat(?x) & succeeds nat(?y) & succeeds gcd(?x,?y,?d) =>
   divisor(?d,?x) & divisor(?d,?y),
 assume(succeeds nat(?x) & succeeds nat(?y) & succeeds gcd(?x,?y,?d),
  [succeeds gcd(?x,?y,?d) => succeeds nat(?x) & succeeds nat(?y) => 
-    divisor(?d,?x) & divisor(?d,?y) by lemma(gcd:(div)),
+    divisor(?d,?x) & divisor(?d,?y) by lemma(gcd:divisor),
   succeeds nat(?x) & succeeds nat(?y) => 
     divisor(?d,?x) & divisor(?d,?y),
   divisor(?d,?x) & divisor(?d,?y)],
@@ -274,7 +274,7 @@ induction(
     divisor(?e,?x) & divisor(?e,?y),
     [succeeds nat(?z) by lemma(plus:types:3),
      succeeds nat(?d) by corollary(gcd:types),
-     divisor(?e,?z) by lemma((div):minus),
+     divisor(?e,?z) by lemma(divisor:minus),
      divisor(?e,?d)],
     divisor(?e,?d)),
    all e: succeeds nat(?x) & succeeds nat(?y) & succeeds nat(?e) &
